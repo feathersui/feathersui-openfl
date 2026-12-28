@@ -1,5 +1,124 @@
 # Feathers UI for OpenFL and Haxe Change Log
 
+## 1.4.0 (????-??-??)
+
+- New Component: Menu displays a pop-up menu of items to select from.
+- New Component: MenuBar displays a bar of top-level items that each have an associated pop-up menu.
+- New Component: HRule and VRule display a line to be used as a divider in layouts.
+- New Component: BitmapImage displays BitmapData as a Feathers UI component, similar to `AssetLoader` but without loading.
+- New Component: DrillDownItemRenderer is an item renderer for indicating if its item is hierarchical.
+- New Layout: FlowColumnsLayout is similar to FlowRowsLayout, but positions items top to bottom, and overflows into multiple vertical columns.
+- New Collection: VectorCollection is similar to ArrayCollection, but for `openfl.Vector` instead of `Array`.
+- New Collection: HierarchicalSubCollectio  wraps another hierarchical collection with the root as one of the collection's branches. Used for menus.
+- Performance: reduced allocation of temporary objects in various places to improve performance by running garbage collector less often.
+- Alert: add a final, optional `context` parameter to `show()`, which defaults to the application or stage.
+- ArrayCollection: fix wrong index on `ADD_ITEM` and `REMOVE_ITEM` events when sorted.
+- ArrayCollection: improve performance by avoiding `push()` in some situations because it is slower on some targets.
+- AssetLoader: added new `pixelSnapping` and `smoothing` properties.
+- Button, ToggleButton: add `VARIANT_QUIET` constant.
+- Button, ToggleButton, ItemRenderer: respect `includeInLayout == false` on current icon.
+- Button, Label, TextCallout, ToggleButton: add public `condenseWhite` style to pass to internal `TextField`.
+- ButtonBar, PageIndicator, TabBar: fix measurements calculation to include background skin dimensions.
+- Collections: fix insertion index when both `filterFunction` and `sortCompareFunction` are set.
+- Collections: set pending refresh flag when filtered or sorted instead of refreshing immediately.
+- Collections: consistently dispatch `Event.CHANGE` on `updateAt()` or `updateAll()`.
+- Collections: setting an item when sorted may dispatch separate `ADD_ITEM` and `REMOVE_ITEM` instead of `REPLACE_ITEM` when `REPLACE_ITEM` doesn't make sense.
+- Collections: fix incorrectly removing a value when setting an item and the collection is sorted.
+- ComboBox: fix issue where setting a custom `selectedItem` did not work when `ListView` was open.
+- ComboBox: add `errorString` property that gets passed down to the `TextInput`.
+- ComboBox: add `gap` style to add spacing between sub-components.
+- ComboBox: add `selectRange()`, `selectAll()`, `selectionAnchorIndex`, and `selectionActiveIndex` fields to customize the selection of the `TextInput` sub-component.
+- ComboBox: fix selection after when setting `allowCustomUserItem` to `false`, which shoud clear any custom selected item that is non-null.
+- ComboBox: fix custom selected item not getting cleared when setting `selectedItem` to `null`.
+- ComboBox, NumericStepper, PopUpDatePicker, PopUpListView: add read-only `baseline` property for text measurement.
+- Data Containers: reduce invalidations during layout that caused multiple updates when one was sufficient.
+- Data Containers: fix `updateAt()` sometimes clearing data without replacing it with new values.
+- Data Containers: add item or cell double-click events (also requires `doubleClickEnabled` to be set to `true`).
+- Data Containers: check for `null` state and wrong `parent` in listeners added to item renderers to prevent bad state propagating to layouts.
+- DataContainer: public dynamic methods for items are now getters/setters so that setting them updates the rendered data.
+- DropDownPopUpAdapter: add `fitContentToGlobalHeight` property to prevent pop-up from expanding beyond the global stage bounds.
+- General: make horizontal and vertical class variants, such as layouts and components, more consistent.
+- GridView, TreeGridView: add `cellRendererToItem()` convenience method.
+- GridView, TreeGridView: allow items in `dataProvider` to be strings.
+- GridViewColumn, TreeGridViewColumn: add `headerRendererRecycler` to support optional customization of the header for each individual column.
+- GridViewColumn, TreeGridViewColumn: support multiple cell renderer recyclers in the same column.
+- GridViewRowRenderer, TreeGridViewRowRenderer: fix failure to handle null or empty `columns` and null `cellRendererRecycler`.
+- GridViewRowRenderer, TreeGridViewRowRenderer: add `alternateBackgroundSkin` style, similar to `ItemRenderer`.
+- HierarchicalCollectionEvent: fix wrong constructor parameter values on SWF when calling static `dispatch()`.
+- HScrollBar, VScrollBar, NumericStepper: add `repeatDelay` property for increment/decrement buttons.
+- HSlider, VSlider: add `thumbOffsetX` and `thumbOffsetY` to optionally adjust the position of the thumb.
+- IColorSelector: new interface for components with a `selectedColor` property (not used yet).
+- ISortOrderSelector: new interface for components with a `sortOrder` property, including new `FeathersEvent.SORT_ORDER_CHANGE` event constant.
+- ITypicalItemLayout: when virtualized, support an optional `typicalItem` for measurement when items are not currently available.
+- LayoutGroup: consistently override display list methods between SWF and other targets because OpenFL may behave more closely to SWF in the future.
+- MathUtil: improve inaccurate rounding of fractional values.
+- Navigators: add `backgroundSkin` and `disabledBackgroundSkin` styles.
+- PageItem, Route, StackItem, TabItem: make `viewFactory` property public.
+- PageNavigator: add `showPageIndicator` style to hide and show page indicator dynamically.
+- PageNavigator: fix exception when setting `selectedIndex` to `-1`.
+- PageNavigator, TabNavigator: fix setting `dataProvider` to new collection resulting in wrong `selectedItem`.
+- PageNavigator, TabNavigator: allow `selectedIndex` and `selectedItem` to be set before dataProvider, and selection is committed on validate.
+- Pop-Up Adapters: add optional custom overlay factory for modal pop-ups.
+- PopUpListView: add read-only `text` property to get the text of the currently selected item.
+- Samples: Prefer `typedef` over anonymous objects as a best practice so that compile-time type checking catches typos.
+- Steel: Minor adjustments to default colors for better contrast.
+- TabNavigator: add `showTabBar` style to hide and show tab bar dynamically.
+- Text Controls: added `textAlpha` and `disabledTextAlpha` styles.
+- Text Controls: added `antiAliasType` and `gridFitType` to pass to internal `TextField`
+- TreeCollection, TreeNode: marked as deprecated with recommendation to use `ArrayHierarchicalCollection` instead.
+- TreeView: add `allowMultipleSelection` property to support multiple selected items and locations.
+- TreeView: optimize performance of `isBranchOpen()` and `UPDATE_AT` event listener.
+- TreeView, TreeGridView: add `BRANCH_OPENING` AND `BRANCH_CLOSING` events that are dispatched before `BRANCH_OPEN` and `BRANCH_CLOSE` and may be cancelled.
+- TreeView, TreeGridView: add `openBranches` property to read and write to the set of opened branches.
+- TreeView, TreeGridView: add `getOpenBranches()` method which can populate an array instead of allocating a new one.
+- TreeView, TreeGridView: fix total item count being wrong when `updateAt()` is called for an open branch, or when `updateAll()` is called.
+- TreeGridViewRowRenderer: ensure that dispatching `Event.OPEN` or `Event.CLOSE` allows the listener to change it back to the previous value.
+- TreeGridViewRowRenderer: fix wrong value being returned for `opened` property.
+
+## 1.3.1 (2026-06-15)
+
+- Alert: default to `Application.topLevelApplication` and fall back to `Lib.current` when determining where to show the alert by default
+- ArrayHierarchicalCollection, TreeCollection: fix exception in `removeAll()` with location that is branch, but it contains zero children
+- AssetLoader: dispatch Event.COMPLETE for local assets
+- BaseGraphicsPathSkin: fix state remaining temporarily unchanged after setting new `uiContext` or `stateContext`
+- Button, ToggleButton: don't position single or right-aligned child before `paddingLeft` or `paddingTop`
+- Button, ToggleButton: automatically pass `doubleClickEnabled` to direct children
+- ButtonBar, TabBar: fix wrong button/tab recycler being used sometimes when multiple are registered
+- ButtonBar, PageIndicator, TabBar: fix measurements to include background skin
+- Check, Radio: fix size of selected disabled icon
+- Collapsible: fix animation playing when setting opened to same value as current
+- Collapsible: fix missing update of `enabled` on header when collapsible `enabled` changes
+- Collapsible: fix missing `focusRectSkin` in default theme
+- Collapsible: when resizing header or content internally, ignore resize event
+- DatePicker: fix issue where changing month title variant resulted in two month titles with different styles
+- DefaultFocusManager: fix passing focus to children of a container when that container is not visible
+- EdgePuller: if `maxPullDistance` changes while an animation is active, start a fresh animation with the new target
+- FeathersControl: fix null exception in `alwaysShowFocus` setter when `focusRectSkin` has not been set yet
+- FormItem: when resizing content internally, ignore resize event
+- General: fix width and height of layout items and sub-components sometimes getting set to negative values
+- General: when disposing text controls, clean up `TextFormat` values to avoid memory leaks
+- General: improved performance in Visual Studio Code and other editors that use Haxe language server
+- GridView, TreeGridView: fix for floating point precision errors causing repeated, unnecessary invalidation
+- GridViewRowLayout: check of columns is null or empty and return early
+- HDividedBox, VDividedBox: fix `dividerFactory` setter removing wrong children
+- HDividedBox, VDividedBox: fix undetected removal of children (which can happen when adding to a different container)
+- IReadableGenericActuator: fix `Dynamic` return type on `getDuration()` that should have been `Float` instead
+- KeyToState: fix edge case where target gets `KEY_DOWN` event, but not `KEY_UP`
+- LayoutGroup: remove Flash-only conditional compilation for overridden display list methods that may be needed for OpenFL in the future
+- MathUtil: improve rounding of fractional values
+- NumericStepper: fix `valueParseFunction` being ignored
+- NumericStepper, HScrollBar, VScrollBar: fix exclusive pointer claiming mouse instead of touch for `TouchEvent`
+- Panel: fix missing update of enabled on header and footer
+- HScrollBar, VScrollBar: fix issue where setting thumb size did not account for increment and decrement button size, if the buttons are enabled
+- HScrollBar, VScrollBar: fix divide by zero when dragging thumb that completely fills the track by always setting the new value to the minimum
+- HScrollBar, VScrollBar: don't allow thumb, track, or buttons to receive focus separately from scroll bar
+- ScrollContainer, HDividedBox, VDividedBox: fix incorrect call to `getChildAt()` sometimes removing a display object
+- TextArea, TextInput, ToggleSwitch: ensure that cached text and formats are cleared when internal `TextField` is set to `null`
+- TextFormat: fix exception in `fromSimpleTextFormat()` when value is `null`
+- TextFormat: expose `strikethrough` property added in OpenFL 9.5.0
+- ToggleSwitch, HSlider, VSlider: set `focusEnabled` to `false` on track skins
+- Transitions: fix `NaN` values creeping into end position
+
 ## 1.3.0 (2024-08-01)
 
 - General: Added a `dispose()` method to `FeathersControl` to allow UI components to be optionally disposed when they are no longer needed. Clears data providers, removes sub-components, removes selection, and some event listeners. Developers are not required to call `dispose()`, but it can help with garbage collection and general cleanup.
