@@ -2,14 +2,14 @@
 
 ## 1.4.0 (????-??-??)
 
-- New Component: Menu displays a pop-up menu of items to select from.
-- New Component: MenuBar displays a bar of top-level items that each have an associated pop-up menu.
-- New Component: HRule and VRule display a line to be used as a divider in layouts.
-- New Component: BitmapImage displays BitmapData as a Feathers UI component, similar to `AssetLoader` but without loading.
-- New Component: DrillDownItemRenderer is an item renderer for indicating if its item is hierarchical.
-- New Layout: FlowColumnsLayout is similar to FlowRowsLayout, but positions items top to bottom, and overflows into multiple vertical columns.
-- New Collection: VectorCollection is similar to ArrayCollection, but for `openfl.Vector` instead of `Array`.
-- New Collection: HierarchicalSubCollectio  wraps another hierarchical collection with the root as one of the collection's branches. Used for menus.
+- New Component: `Menu` displays a pop-up menu of items to select from.
+- New Component: `MenuBar` displays a bar of top-level items that each have an associated pop-up menu.
+- New Component: `HRule` and `VRule` display a line to be used as a divider in layouts.
+- New Component: `BitmapImage` displays `BitmapData` as a Feathers UI component, similar to `AssetLoader` but without loading.
+- New Component: `DrillDownItemRenderer` is an item renderer for indicating if its item is hierarchical.
+- New Layout: `FlowColumnsLayout` is similar to `FlowRowsLayout`, but positions items top to bottom, and overflows into multiple vertical columns.
+- New Collection: `VectorCollection` is similar to `ArrayCollection`, but for `openfl.Vector` instead of `Array`.
+- New Collection: `HierarchicalSubCollection` wraps another hierarchical collection with the root as one of the collection's branches. Used for menus.
 - Performance: reduced allocation of temporary objects in various places to improve performance by running garbage collector less often.
 - Alert: add a final, optional `context` parameter to `show()`, which defaults to the application or stage.
 - ArrayCollection: fix wrong index on `ADD_ITEM` and `REMOVE_ITEM` events when sorted.

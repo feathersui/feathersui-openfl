@@ -14,7 +14,7 @@
 		"layout"
 	],
 	"description": "Cross-platform graphical user interface (GUI) components for creative frontend projects, built with Haxe and OpenFL",
-	"version": "1.4.0-alpha.0",
+	"version": "1.4.0",
 	"main": "tools.Run",
 	"classPath": "src",
 	"dependencies": {
@@ -23,5 +23,5 @@
 		"openfl": ""
 	},
 	"contributors": ["bowlerhat"],
-	"releasenote": "Drag-and-drop, Collapsible component, dispose() method"
+	"releasenote": "Menu and MenuBar, BitmapImage, HRule and VRule, FlowColumnsLayout, VectorCollection, performance enhancements"
 }
